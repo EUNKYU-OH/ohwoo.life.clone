@@ -1,4 +1,4 @@
-import { Calendar, Clock, MapPin } from 'lucide-react';
+import { Calendar, MapPin } from 'lucide-react';
 
 export function WeddingDate() {
   return (
@@ -9,7 +9,7 @@ export function WeddingDate() {
         <div className="space-y-4">
           <div className="flex items-center justify-center space-x-2 text-primary">
             <Calendar size={20} />
-            <span className="text-lg">2025년 09월 29일 월요일</span>
+            <span className="text-lg">2025년 10월 11일 토요일</span>
           </div>
           
           <div className="flex items-center justify-center space-x-2 text-muted-foreground">
@@ -18,11 +18,13 @@ export function WeddingDate() {
           </div>
         
           <div className="flex items-center justify-center space-x-2 text-muted-foreground">
-            <span> 오랜 대화 끝에, 결혼식 대신 <br />
-          조용히 새로운 출발을 하기로 했습니다.<br />
-          직접 초대하여 인사드리지 못함을 <br />
-          너그러이 이해해 주시길 바라며,<br />
-          이 소식을 전할 수 있음에 깊이 감사드립니다.<br /></span>
+            <span>
+              오랜 대화 끝에, 결혼식 대신 <br />
+              조용히 새로운 출발을 하기로 했습니다.<br />
+              직접 초대하여 인사드리지 못함을 <br />
+              너그러이 이해해 주시길 바라며,<br />
+              이 소식을 전할 수 있음에 깊이 감사드립니다.<br />
+            </span>
           </div>
         </div>
         
@@ -38,32 +40,36 @@ export function WeddingDate() {
             <div className="text-center text-muted-foreground py-2">금</div>
             <div className="text-center text-muted-foreground py-2">토</div>
 
-            {/* 9월 1일이 월요일이므로, 첫 번째 일요일은 비움 */}
+            {/* 10월 1일은 수요일이므로 앞에 공백 3칸 */}
+            <div className="text-center py-2 text-muted-foreground"></div>
+            <div className="text-center py-2 text-muted-foreground"></div>
             <div className="text-center py-2 text-muted-foreground"></div>
 
-            {/* 1 ~ 7 */}
-            {[1, 2, 3, 4, 5, 6, 7].map((day) => (
+            {/* 1 ~ 4 */}
+            {[1, 2, 3, 4].map((day) => (
               <div key={day} className="text-center py-2">{day}</div>
             ))}
 
-            {/* 8 ~ 14 */}
-            {[8, 9, 10, 11, 12, 13, 14].map((day) => (
+            {/* 5 ~ 11 (11일 강조) */}
+            {[5, 6, 7, 8, 9, 10].map((day) => (
+              <div key={day} className="text-center py-2">{day}</div>
+            ))}
+            <div className="text-center py-2 bg-primary text-primary-foreground rounded-full">11</div>
+
+            {/* 12 ~ 18 */}
+            {[12, 13, 14, 15, 16, 17, 18].map((day) => (
               <div key={day} className="text-center py-2">{day}</div>
             ))}
 
-            {/* 15 ~ 21 */}
-            {[15, 16, 17, 18, 19, 20, 21].map((day) => (
+            {/* 19 ~ 25 */}
+            {[19, 20, 21, 22, 23, 24, 25].map((day) => (
               <div key={day} className="text-center py-2">{day}</div>
             ))}
 
-            {/* 22 ~ 28 */}
-            {[22, 23, 24, 25, 26, 27, 28].map((day) => (
+            {/* 26 ~ 31 */}
+            {[26, 27, 28, 29, 30, 31].map((day) => (
               <div key={day} className="text-center py-2">{day}</div>
             ))}
-
-            {/* 29 (강조), 30 */}
-            <div className="text-center py-2 bg-primary text-primary-foreground rounded-full">29</div>
-            <div className="text-center py-2">30</div>
           </div>
         </div>
       </div>
